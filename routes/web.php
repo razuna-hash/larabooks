@@ -17,10 +17,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/books', function () {
-	return view('books');
+//Route::get('/books', function () {
+	//return view('books');
 	
-});
+//});
 
 Route::get('/hello', function () {
    return view('hello');
@@ -37,6 +37,11 @@ Route::get('/hello2/{user}', function ($user) {
 use App\Http\Controllers\BookController;
 
 Route::resource('books', BookController::class);
+
+use App\Http\Controllers\BookCategoryController;
+
+Route::resource('bookcategories', BookCategoryController::class);
+
 
 
 

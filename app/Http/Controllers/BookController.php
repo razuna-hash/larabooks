@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 // use Model in controller
 use Illuminate\Http\Request;
 use App\Models\Book;
+use App\Models\BookCategory;
 use Illuminate\Http\RedirectResponse;
+
 
 class BookController extends Controller
 {
@@ -14,9 +16,11 @@ class BookController extends Controller
     public function index()
     {
       
-          //return view('books.index');
-		  $books = Book::all();
-        return view('books.index', compact('books'));
+			//return view('books.index');
+			$books = Book::all();
+			$categories = BookCategory::all();
+			return view('books.index', compact('books','categories'));
+	
     }
 
     /**
@@ -24,8 +28,11 @@ class BookController extends Controller
      */
     public function create()
     {
-       return view('books.create'); 
-    }
+        $categories = BookCategory::all();
+		return view('books.create', compact('categories'));
+	}
+
+    
 
     /**
      * Store a newly created resource in storage.
@@ -34,9 +41,12 @@ class BookController extends Controller
     {
         // Validate the incoming request
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-        ]);
-
+		 'title'=> 'required|string|max:255',
+         'book_category_id' => 'nullable|exists:book_categories,id',
+		]);
+		Book::create($validated);
+		
+	
         // Create and save the book
         Book::create($validated);
 
@@ -56,8 +66,10 @@ class BookController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(Book $book)
-    {
-        return view('books.edit', compact('book'));
+	{
+    $categories = BookCategory::all();
+    return view('books.edit', compact('book', 'categories'));
+
     }
 
     /**
@@ -67,10 +79,11 @@ class BookController extends Controller
 	{
 		$validated = $request->validate([
 			'title' => 'required|string|max:255',
+			'book_category_id' => 'nullable|exists:book_categories,id',
 		]);
 
 		$book->update($validated);
-
+		
     return redirect()->route('books.index')->with('success', 'Book updated successfully!');
     }
 
@@ -78,8 +91,9 @@ class BookController extends Controller
      * Remove the specified resource from storage.
      */
     public function destroy(Book $book)
-    {
+    {//jika ada pass parameter id utk hapus , buat di atas
         $book->delete();
         return redirect()->route('books.index')->with('success', 'Book deleted successfully!');
+		// perlu redirect utk user tahu yg 
     }
 }

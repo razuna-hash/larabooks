@@ -1,7 +1,4 @@
-<h1>{{ $book->title }}</h1>
-
-	
-	@extends('layout.app')
+@extends('layout.app')
 
 @section('content')
 <div class="max-w-2xl mx-auto p-6">
